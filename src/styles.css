@@ -1,0 +1,1479 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-forum-forest: var(--forum-forest);
+  --color-forum-forest-deep: var(--forum-forest-deep);
+  --color-forum-moss: var(--forum-moss);
+  --color-forum-paper: var(--forum-paper);
+  --color-forum-ivory: var(--forum-ivory);
+  --color-forum-ink: var(--forum-ink);
+  --color-forum-muted: var(--forum-muted);
+  --color-forum-orange: var(--forum-orange);
+  --color-forum-gold: var(--forum-gold);
+  --color-forum-line: var(--forum-line);
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --forum-paper: oklch(0.96 0.015 87);
+  --forum-ivory: oklch(0.985 0.008 93);
+  --forum-ink: oklch(0.19 0.025 158);
+  --forum-forest: oklch(0.22 0.04 158);
+  --forum-forest-deep: oklch(0.16 0.035 158);
+  --forum-moss: oklch(0.31 0.045 158);
+  --forum-muted: oklch(0.54 0.025 158);
+  --forum-orange: oklch(0.66 0.19 39);
+  --forum-gold: oklch(0.82 0.14 88);
+  --forum-line: oklch(0.86 0.025 89);
+  --background: var(--forum-paper);
+  --foreground: var(--forum-ink);
+  --card: var(--forum-ivory);
+  --card-foreground: var(--forum-ink);
+  --popover: var(--forum-ivory);
+  --popover-foreground: var(--forum-ink);
+  --primary: var(--forum-orange);
+  --primary-foreground: var(--forum-ink);
+  --secondary: var(--forum-forest);
+  --secondary-foreground: var(--forum-ivory);
+  --muted: oklch(0.92 0.018 88);
+  --muted-foreground: var(--forum-muted);
+  --accent: var(--forum-gold);
+  --accent-foreground: var(--forum-ink);
+  --destructive: oklch(0.56 0.2 26);
+  --destructive-foreground: oklch(0.985 0.008 93);
+  --border: var(--forum-line);
+  --input: var(--forum-line);
+  --ring: var(--forum-orange);
+  --chart-1: var(--forum-orange);
+  --chart-2: oklch(0.6 0.12 177);
+  --chart-3: var(--forum-forest);
+  --chart-4: var(--forum-gold);
+  --chart-5: oklch(0.72 0.14 35);
+  --sidebar: var(--forum-forest-deep);
+  --sidebar-foreground: var(--forum-ivory);
+  --sidebar-primary: var(--forum-orange);
+  --sidebar-primary-foreground: var(--forum-ink);
+  --sidebar-accent: var(--forum-moss);
+  --sidebar-accent-foreground: var(--forum-ivory);
+  --sidebar-border: oklch(0.34 0.04 158);
+  --sidebar-ring: var(--forum-gold);
+}
+
+.dark {
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    letter-spacing: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+::selection {
+  background: var(--forum-gold);
+  color: var(--forum-ink);
+}
+
+@layer components {
+  .forum-page {
+    overflow: hidden;
+    background: var(--forum-paper);
+  }
+
+  .forum-container {
+    width: min(100% - 3rem, 76rem);
+    margin-inline: auto;
+  }
+
+  .forum-header {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    min-height: 5.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0 max(1.5rem, calc((100% - 76rem) / 2));
+    color: var(--forum-ivory);
+    background: var(--forum-forest-deep);
+  }
+
+  .forum-brand {
+    display: inline-flex;
+    min-width: max-content;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .forum-brand__text {
+    display: grid;
+    gap: 0.1rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .forum-brand__text small {
+    color: color-mix(in oklab, var(--forum-ivory) 65%, transparent);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+
+  .forum-mark {
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+
+  .forum-mark span {
+    width: 0.38rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: var(--forum-orange);
+  }
+
+  .forum-mark span:nth-child(2) {
+    background: var(--forum-ivory);
+  }
+
+  .forum-mark span:nth-child(3) {
+    background: var(--forum-gold);
+  }
+
+  .forum-mark span:nth-child(4) {
+    background: oklch(0.72 0.08 160);
+  }
+
+  .forum-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.65rem;
+  }
+
+  .forum-nav a,
+  .forum-footer a {
+    color: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .forum-nav a:hover,
+  .forum-footer a:hover {
+    color: var(--forum-gold);
+  }
+
+  .forum-menu-button {
+    display: none;
+    color: var(--forum-ivory);
+  }
+
+  .forum-button {
+    min-height: 2.85rem;
+    border-radius: 999px;
+    padding-inline: 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .forum-button:hover {
+    transform: translateY(-1px);
+  }
+
+  .forum-button--accent {
+    border: 1px solid var(--forum-orange);
+    background: var(--forum-orange);
+    color: var(--forum-ink);
+  }
+
+  .forum-button.forum-button--accent:hover {
+    border-color: var(--forum-gold);
+    background: var(--forum-gold);
+    color: var(--forum-ink);
+  }
+
+  .forum-button--outline {
+    border: 1px solid color-mix(in oklab, var(--forum-ivory) 55%, transparent);
+    background: transparent;
+    color: var(--forum-ivory);
+  }
+
+  .forum-button.forum-button--outline:hover {
+    border-color: var(--forum-ivory);
+    background: color-mix(in oklab, var(--forum-ivory) 10%, transparent);
+    color: var(--forum-ivory);
+  }
+
+  .forum-button--dark {
+    border: 1px solid var(--forum-forest);
+    background: var(--forum-forest);
+    color: var(--forum-ivory);
+  }
+
+  .forum-button.forum-button--dark:hover {
+    border-color: var(--forum-moss);
+    background: var(--forum-moss);
+    color: var(--forum-ivory);
+  }
+
+  .forum-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--forum-forest-deep);
+    color: var(--forum-ivory);
+  }
+
+  .forum-hero__grid {
+    display: grid;
+    min-height: 42rem;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.82fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: 4rem 3.5rem;
+  }
+
+  .forum-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--forum-orange);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .forum-eyebrow::before {
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+  }
+
+  .forum-hero h1 {
+    max-width: 10ch;
+    margin: 1.25rem 0 1.2rem;
+    font-family: var(--font-display);
+    font-size: 4.6rem;
+    font-weight: 700;
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+
+  .forum-hero__copy {
+    max-width: 38rem;
+    color: color-mix(in oklab, var(--forum-ivory) 76%, transparent);
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .forum-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .forum-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--forum-ivory);
+    font-size: 0.87rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .forum-inline-link:hover {
+    color: var(--forum-gold);
+  }
+
+  .forum-hero__footnote {
+    margin-top: 1.4rem;
+    color: color-mix(in oklab, var(--forum-ivory) 57%, transparent);
+    font-size: 0.78rem;
+  }
+
+  .forum-poster-wrap {
+    position: relative;
+    width: min(100%, 29rem);
+    justify-self: end;
+  }
+
+  .forum-poster-board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--forum-ivory) 30%, transparent);
+    background: var(--forum-moss);
+    isolation: isolate;
+  }
+
+  .poster-piece {
+    position: absolute;
+    border: 1px solid color-mix(in oklab, var(--forum-paper) 35%, transparent);
+    background-repeat: no-repeat;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .forum-poster-board::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, color-mix(in oklab, var(--forum-forest-deep) 85%, transparent));
+    content: "";
+    pointer-events: none;
+  }
+
+  .forum-poster__topline,
+  .forum-poster__identity,
+  .forum-poster__edition {
+    position: absolute;
+    z-index: 3;
+  }
+
+  .forum-poster__topline {
+    top: 1rem;
+    left: 1rem;
+    color: var(--forum-paper);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .forum-poster__identity {
+    right: 1.25rem;
+    bottom: 1.5rem;
+    left: 1.25rem;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    opacity: 0;
+  }
+
+  .forum-poster__identity h2 {
+    max-width: 8ch;
+    margin: 0;
+    color: var(--forum-ivory);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 0.97;
+  }
+
+  .forum-poster__identity p {
+    margin: 0 0 0.1rem;
+    color: var(--forum-gold);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    line-height: 1.6;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .forum-poster__edition {
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--forum-orange);
+    color: var(--forum-ink);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .forum-hero__index {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid color-mix(in oklab, var(--forum-ivory) 23%, transparent);
+    color: color-mix(in oklab, var(--forum-ivory) 65%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+  }
+
+  .forum-section {
+    padding-block: 6rem;
+  }
+
+  .forum-section--paper {
+    background: var(--forum-paper);
+    color: var(--forum-ink);
+  }
+
+  .forum-section--warm {
+    background: var(--forum-ivory);
+    color: var(--forum-ink);
+  }
+
+  .forum-section--forest {
+    background: var(--forum-forest);
+    color: var(--forum-ivory);
+  }
+
+  .forum-section__heading {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(17rem, 0.7fr);
+    align-items: end;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .forum-section__heading h2,
+  .forum-partnership h2,
+  .forum-closing h2 {
+    max-width: 14ch;
+    margin: 0.85rem 0 0;
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    font-weight: 700;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .forum-section__heading p,
+  .forum-section__intro {
+    max-width: 39rem;
+    margin: 0;
+    color: var(--forum-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .forum-section--forest .forum-section__heading p,
+  .forum-section--forest .forum-section__intro {
+    color: color-mix(in oklab, var(--forum-ivory) 72%, transparent);
+  }
+
+  .forum-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+  }
+
+  .forum-stat {
+    padding-top: 1rem;
+    border-top: 1px solid var(--forum-ink);
+  }
+
+  .forum-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .forum-stat span {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--forum-muted);
+    font-size: 0.84rem;
+  }
+
+  .forum-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 2.5rem;
+  }
+
+  .forum-theme {
+    display: flex;
+    min-height: 16rem;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.35rem;
+    border: 1px solid var(--forum-line);
+    background: var(--forum-paper);
+  }
+
+  .forum-theme__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--forum-orange);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .forum-theme h3 {
+    margin: 2rem 0 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .forum-theme p {
+    margin: 0;
+    color: var(--forum-muted);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .forum-cities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .forum-city {
+    position: relative;
+    display: flex;
+    min-height: 21rem;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+    border: 1px solid color-mix(in oklab, var(--forum-ivory) 22%, transparent);
+    background: var(--forum-forest-deep);
+  }
+
+  .forum-city__edition {
+    color: var(--forum-gold);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .forum-city h3 {
+    margin: 1.2rem 0 0.2rem;
+    font-family: var(--font-display);
+    font-size: 2.65rem;
+    line-height: 1;
+  }
+
+  .forum-city__country {
+    color: color-mix(in oklab, var(--forum-ivory) 66%, transparent);
+    font-size: 0.9rem;
+  }
+
+  .forum-city__details {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+    color: color-mix(in oklab, var(--forum-ivory) 82%, transparent);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .forum-city__details p {
+    margin: 0;
+  }
+
+  .forum-city .forum-button {
+    margin-top: auto;
+    transform: translateY(1.4rem);
+  }
+
+  .forum-agenda-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .forum-agenda-head h2 {
+    max-width: 12ch;
+    margin: 0.85rem 0 0;
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    line-height: 1.02;
+  }
+
+  .forum-agenda-tabs {
+    display: flex;
+    gap: 0.45rem;
+    padding: 0.25rem;
+    border: 1px solid color-mix(in oklab, var(--forum-ivory) 28%, transparent);
+    border-radius: 999px;
+  }
+
+  .forum-agenda-tab {
+    min-height: 2.55rem;
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--forum-ivory);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 700;
+  }
+
+  .forum-agenda-tab.is-active {
+    background: var(--forum-orange);
+    color: var(--forum-ink);
+  }
+
+  .forum-agenda-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+    color: color-mix(in oklab, var(--forum-ivory) 67%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+  .forum-agenda-list {
+    overflow: hidden;
+    border-top: 1px solid color-mix(in oklab, var(--forum-ivory) 28%, transparent);
+    background: var(--forum-ivory);
+    color: var(--forum-ink);
+  }
+
+  .forum-agenda-row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1.2rem;
+    padding: 1.25rem 1.4rem;
+    border-bottom: 1px solid var(--forum-line);
+  }
+
+  .forum-agenda-row:last-child {
+    border-bottom: 0;
+  }
+
+  .forum-agenda-time {
+    padding-top: 0.12rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .forum-agenda-kind {
+    display: inline-flex;
+    margin-bottom: 0.45rem;
+    padding: 0.22rem 0.5rem;
+    border-radius: 999px;
+    background: var(--forum-forest);
+    color: var(--forum-ivory);
+    font-family: var(--font-mono);
+    font-size: 0.59rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .forum-agenda-row h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .forum-agenda-row p {
+    margin: 0.25rem 0 0;
+    color: var(--forum-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .forum-agenda-note {
+    margin: 1rem 0 0;
+    color: color-mix(in oklab, var(--forum-ivory) 67%, transparent);
+    font-size: 0.78rem;
+  }
+
+  .forum-speaker {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2.5rem;
+    background: var(--forum-forest-deep);
+    color: var(--forum-ivory);
+  }
+
+  .forum-speaker__monogram {
+    display: grid;
+    width: 12rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--forum-orange);
+    color: var(--forum-ink);
+    font-family: var(--font-display);
+    font-size: 3.3rem;
+    font-weight: 700;
+  }
+
+  .forum-speaker__copy h2 {
+    margin: 0.7rem 0 0.2rem;
+    font-family: var(--font-display);
+    font-size: 2.45rem;
+    line-height: 1.05;
+  }
+
+  .forum-speaker__role {
+    color: var(--forum-gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .forum-speaker__copy p {
+    max-width: 47rem;
+    margin: 1rem 0 0;
+    color: color-mix(in oklab, var(--forum-ivory) 75%, transparent);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .forum-partnership {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(21rem, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .forum-partnership h2 {
+    max-width: 12ch;
+  }
+
+  .forum-partnership__copy p {
+    max-width: 34rem;
+    margin: 1.2rem 0 1.5rem;
+    color: color-mix(in oklab, var(--forum-ivory) 75%, transparent);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .forum-opportunity-list {
+    display: grid;
+    border-top: 1px solid color-mix(in oklab, var(--forum-ivory) 30%, transparent);
+  }
+
+  .forum-opportunity {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--forum-ivory) 30%, transparent);
+  }
+
+  .forum-opportunity__number {
+    padding-top: 0.1rem;
+    color: var(--forum-orange);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .forum-opportunity h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+
+  .forum-opportunity p {
+    margin: 0.4rem 0 0;
+    color: color-mix(in oklab, var(--forum-ivory) 68%, transparent);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .forum-closing {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 4rem;
+  }
+
+  .forum-closing h2 {
+    max-width: 12ch;
+    font-size: 2.7rem;
+  }
+
+  .forum-closing p {
+    max-width: 32rem;
+    margin: 0.85rem 0 0;
+    color: var(--forum-muted);
+    line-height: 1.65;
+  }
+
+  .forum-footer {
+    padding-block: 2rem;
+    background: var(--forum-forest-deep);
+    color: var(--forum-ivory);
+  }
+
+  .forum-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .forum-footer__host {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .forum-footer__host p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .forum-footer__host small {
+    display: block;
+    color: color-mix(in oklab, var(--forum-ivory) 62%, transparent);
+  }
+
+  .forum-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+  }
+
+  .forum-footer__links a {
+    font-size: 0.78rem;
+  }
+
+  .forum-loader {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--forum-forest-deep);
+    color: var(--forum-ivory);
+  }
+
+  .forum-loader.is-dismissed {
+    pointer-events: none;
+  }
+
+  .forum-loader__content {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .forum-loader__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .forum-loader__message {
+    margin: 0.3rem 0 0;
+    color: color-mix(in oklab, var(--forum-ivory) 70%, transparent);
+    font-size: 0.85rem;
+  }
+
+  .forum-loader__rule {
+    width: 7rem;
+    height: 2px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    background: color-mix(in oklab, var(--forum-ivory) 20%, transparent);
+  }
+
+  .forum-loader__rule span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: var(--forum-orange);
+    animation: loader-trace 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes loader-trace {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(150%);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .forum-header {
+      gap: 1rem;
+    }
+
+    .forum-nav {
+      gap: 1rem;
+    }
+
+    .forum-hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.75fr);
+      gap: 2rem;
+    }
+
+    .forum-hero h1 {
+      font-size: 3.85rem;
+    }
+
+    .forum-theme-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .forum-partnership {
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 740px) {
+    .forum-container {
+      width: min(100% - 2rem, 76rem);
+    }
+
+    .forum-header {
+      min-height: 4.8rem;
+      padding-inline: 1rem;
+    }
+
+    .forum-brand__text {
+      font-size: 0.85rem;
+    }
+
+    .forum-menu-button {
+      display: inline-flex;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid color-mix(in oklab, var(--forum-ivory) 30%, transparent);
+      border-radius: 50%;
+    }
+
+    .forum-nav {
+      position: absolute;
+      top: calc(100% - 1px);
+      right: 0;
+      left: 0;
+      display: none;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem 1rem 1rem;
+      background: var(--forum-forest-deep);
+    }
+
+    .forum-nav.is-open {
+      display: grid;
+    }
+
+    .forum-nav a {
+      padding: 0.9rem 0.2rem;
+      border-top: 1px solid color-mix(in oklab, var(--forum-ivory) 15%, transparent);
+    }
+
+    .forum-header > .forum-button {
+      display: none;
+    }
+
+    .forum-hero__grid {
+      min-height: auto;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-block: 3.5rem 1.2rem;
+    }
+
+    .forum-hero h1 {
+      max-width: 11ch;
+      font-size: 3.35rem;
+    }
+
+    .forum-hero__copy {
+      max-width: 38rem;
+      font-size: 1rem;
+    }
+
+    .forum-poster-wrap {
+      width: min(100%, 28rem);
+      justify-self: center;
+    }
+
+    .forum-poster__identity h2 {
+      font-size: 1.75rem;
+    }
+
+    .forum-section {
+      padding-block: 4.25rem;
+    }
+
+    .forum-section__heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .forum-section__heading h2,
+    .forum-agenda-head h2,
+    .forum-partnership h2 {
+      font-size: 2.55rem;
+    }
+
+    .forum-stats {
+      gap: 0.8rem;
+      margin-top: 2.5rem;
+    }
+
+    .forum-stat strong {
+      font-size: 1.8rem;
+    }
+
+    .forum-stat span {
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    .forum-theme-grid,
+    .forum-cities-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .forum-theme {
+      min-height: 13rem;
+    }
+
+    .forum-city {
+      min-height: 19rem;
+      padding: 1.5rem;
+    }
+
+    .forum-agenda-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .forum-agenda-row {
+      grid-template-columns: 4.4rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 1rem 0.85rem;
+    }
+
+    .forum-agenda-time {
+      font-size: 0.9rem;
+    }
+
+    .forum-agenda-row h3 {
+      font-size: 0.95rem;
+    }
+
+    .forum-speaker {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .forum-speaker__monogram {
+      width: 7rem;
+      font-size: 2.3rem;
+    }
+
+    .forum-speaker__copy h2 {
+      font-size: 2rem;
+    }
+
+    .forum-partnership {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .forum-closing {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-block: 3rem;
+    }
+
+    .forum-closing h2 {
+      font-size: 2.3rem;
+    }
+
+    .forum-footer__inner {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .forum-hero h1 {
+      font-size: 2.9rem;
+    }
+
+    .forum-hero__actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .forum-hero__actions .forum-button {
+      width: 100%;
+    }
+
+    .forum-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .forum-stat {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .forum-stat span {
+      max-width: 11rem;
+      text-align: right;
+    }
+
+    .forum-poster__identity {
+      right: 0.85rem;
+      bottom: 1rem;
+      left: 0.85rem;
+    }
+
+    .forum-poster__identity h2 {
+      font-size: 1.55rem;
+    }
+
+    .forum-poster__identity p {
+      font-size: 0.58rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---- Creative layer: marquee, manifesto, spotlight cards ---- */
+.forum-marquee {
+  overflow: hidden;
+  background: var(--forum-orange);
+  color: var(--forum-ink);
+  border-block: 1px solid var(--forum-ink);
+  padding-block: 0.9rem;
+  transform: rotate(-1.2deg);
+  margin-block: -0.6rem;
+  position: relative;
+  z-index: 2;
+}
+.forum-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: forum-marquee 32s linear infinite;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.forum-marquee__track span { padding-right: 2rem; }
+@keyframes forum-marquee { to { transform: translateX(-50%); } }
+
+.forum-manifesto {
+  position: relative;
+  overflow: hidden;
+  background: var(--forum-forest-deep);
+  color: var(--forum-ivory);
+  padding-block: clamp(6rem, 16vw, 12rem);
+}
+.forum-manifesto__text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.6vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  position: relative;
+  z-index: 1;
+}
+.forum-shard-float {
+  position: absolute;
+  background: linear-gradient(135deg, var(--forum-orange), var(--forum-gold));
+  opacity: 0.85;
+}
+.forum-shard-float--a { width: 14rem; height: 14rem; right: 8%; top: 20%; clip-path: polygon(50% 0, 100% 70%, 20% 100%); }
+.forum-shard-float--b { width: 8rem; height: 8rem; right: 30%; bottom: -2rem; clip-path: polygon(0 20%, 100% 0, 70% 100%); background: var(--forum-moss); }
+.forum-shard-float--c { width: 5rem; height: 5rem; left: 4%; top: 12%; clip-path: polygon(0 0, 100% 40%, 30% 100%); }
+
+.forum-theme { position: relative; overflow: hidden; transition: transform 0.4s ease; }
+.forum-theme::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--forum-orange) 28%, transparent), transparent 70%);
+}
+.forum-theme:hover { transform: translateY(-6px); }
+.forum-theme:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .forum-marquee__track { animation: none; }
+}
+
+/* ---- Attendee helper ---- */
+.forum-helper { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; }
+.forum-helper__toggle { border-radius: 999px; background: var(--forum-orange); color: var(--forum-ink); font-weight: 700; padding: 1.4rem 1.2rem; box-shadow: 0 14px 40px -12px color-mix(in oklab, var(--forum-ink) 60%, transparent); }
+.forum-helper__toggle:hover { background: var(--forum-gold); }
+.forum-helper__panel { width: min(24rem, calc(100vw - 2.5rem)); height: min(36rem, calc(100vh - 2.5rem)); display: flex; flex-direction: column; background: var(--forum-paper); color: var(--forum-ink); border: 1px solid var(--forum-line); border-radius: 1rem; overflow: hidden; box-shadow: 0 24px 60px -20px color-mix(in oklab, var(--forum-ink) 55%, transparent); }
+.forum-helper__head { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1rem; background: var(--forum-forest-deep); color: var(--forum-ivory); }
+.forum-helper__head small { display: block; opacity: 0.7; font-size: 0.75rem; }
+.forum-helper__log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
+.forum-helper__msg { max-width: 85%; padding: 0.6rem 0.8rem; border-radius: 0.8rem; line-height: 1.45; }
+.forum-helper__msg p + p { margin-top: 0.4rem; }
+.forum-helper__msg.is-assistant { background: var(--forum-ivory); border: 1px solid var(--forum-line); align-self: flex-start; }
+.forum-helper__msg.is-user { background: var(--forum-forest); color: var(--forum-ivory); align-self: flex-end; }
+.forum-helper__form { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; border: 1px dashed var(--forum-orange); border-radius: 0.8rem; }
+.forum-helper__form input, .forum-helper__form textarea, .forum-helper__input input { width: 100%; border: 1px solid var(--forum-line); border-radius: 0.5rem; padding: 0.5rem 0.65rem; background: var(--forum-ivory); color: var(--forum-ink); font: inherit; }
+.forum-helper__sent { color: var(--forum-forest); font-weight: 600; }
+.forum-helper__input { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--forum-line); }
+.forum-helper__link { font-size: 0.78rem; text-decoration: underline; padding: 0 0.9rem 0.75rem; text-align: left; color: var(--forum-muted); }
+
+/* ---- Expanded forum: field programme and agent lab ---- */
+.forum-nav a.is-current { color: var(--forum-gold); }
+.forum-page-intro { background: var(--forum-forest-deep); color: var(--forum-ivory); padding-block: 4.5rem 3.5rem; border-bottom: 1px solid var(--forum-moss); }
+.forum-page-intro h1 { font-family: var(--font-display); font-size: 4.4rem; font-weight: 700; line-height: 1.06; max-width: 18ch; margin-block: 1.2rem; text-wrap: balance; }
+.forum-page-intro p { max-width: 43rem; font-size: 1.1rem; line-height: 1.7; color: color-mix(in oklab, var(--forum-ivory) 76%, transparent); }
+.forum-page-intro__meta { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding-top: 1.5rem; margin-top: 2rem; border-top: 1px solid var(--forum-moss); color: var(--forum-gold); font-size: 0.82rem; }
+.forum-page-intro__meta span { display: inline-flex; align-items: center; gap: 0.55rem; }
+.programme-cities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.programme-city { position: relative; display: flex; width: 100%; height: auto; min-height: 12rem; padding: 0; overflow: hidden; border: 1px solid var(--forum-line); border-radius: 6px; background: var(--forum-ivory); color: var(--forum-ink); white-space: normal; text-align: left; gap: 1.5rem; justify-content: flex-start; transition: border-color 180ms, transform 180ms; }
+.programme-city.is-selected { border: 2px solid var(--forum-orange); }
+.programme-city:hover { background: var(--forum-ivory); transform: translateY(-3px); }
+.programme-city img, .programme-city__graphic { width: 33%; height: 12rem; object-fit: cover; flex-shrink: 0; }
+.programme-city__copy { display: grid; gap: 0.65rem; padding-block: 1rem; }
+.programme-city__copy small { font-family: var(--font-mono); font-size: 0.68rem; color: var(--forum-muted); }
+.programme-city__copy strong { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; overflow-wrap: anywhere; }
+.programme-city__copy > span { font-size: 0.8rem; font-weight: 400; }
+.programme-city > svg { position: absolute; top: 1rem; right: 1rem; color: var(--forum-orange); }
+.programme-city__graphic { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--forum-forest); color: var(--forum-gold); }
+.programme-city__graphic > span { position: relative; z-index: 1; font-family: var(--font-display); font-size: 2.8rem; }
+.programme-city__lines { position: absolute; inset: 0; display: flex; align-items: end; justify-content: center; gap: 0.6rem; transform: skewY(-12deg); }
+.programme-city__lines i { width: 1rem; height: 75%; border: 1px solid var(--forum-moss); background: var(--forum-forest-deep); }
+.programme-city__lines i:nth-child(even) { height: 95%; }
+.programme-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; margin-block: 4rem 2rem; }
+.programme-heading h2 { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; margin-top: 0.65rem; line-height: 1.1; }
+.programme-filter { display: grid; gap: 0.5rem; font-size: 0.75rem; color: var(--forum-muted); }
+.programme-filter select { border: 1px solid var(--forum-line); border-radius: 4px; background: var(--forum-ivory); color: var(--forum-ink); padding: 0.7rem 2rem 0.7rem 0.8rem; font-size: 0.85rem; min-width: 11rem; }
+.programme-row { grid-template-columns: 6.5rem minmax(0, 1fr) 1.2rem; padding-block: 1.75rem; }
+.programme-row > svg { width: 1rem; color: var(--forum-muted); }
+.programme-note { font-size: 0.85rem; color: var(--forum-muted); margin-top: 1.3rem; }
+.programme-visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; }
+.programme-visit img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; clip-path: polygon(0 0, 96% 3%, 100% 96%, 3% 100%); }
+.programme-visit h2 { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1.08; margin-block: 1rem; max-width: 15ch; }
+.programme-visit p { line-height: 1.8; font-size: 0.96rem; margin-bottom: 1.5rem; }
+.forum-section--forest .programme-visit p { color: color-mix(in oklab, var(--forum-ivory) 75%, transparent); }
+.lab-section-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.lab-section-label > span:last-child { font-family: var(--font-mono); font-size: 0.7rem; color: color-mix(in oklab, var(--forum-ivory) 65%, transparent); }
+.ai-lab-stage { padding-top: 3rem; }
+.agent-workflow { color: var(--forum-ivory); background: var(--forum-forest-deep); border: 1px solid var(--forum-moss); border-radius: 6px; overflow: hidden; }
+.agent-workflow__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--forum-moss); }
+.agent-workflow__top > span { display: flex; align-items: center; gap: 0.7rem; color: var(--forum-gold); font-family: var(--font-mono); font-size: 0.72rem; }
+.agent-workflow__top small { font-size: 0.72rem; color: color-mix(in oklab, var(--forum-ivory) 62%, transparent); }
+.agent-workflow__scenarios { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1.5rem 1.5rem 0; }
+.agent-workflow__scenarios .is-selected { color: var(--forum-ink); background: var(--forum-gold); }
+.agent-workflow__scenarios button:not(.is-selected) { color: var(--forum-ivory); border: 1px solid var(--forum-moss); }
+.agent-workflow__scenarios button:hover { color: var(--forum-ink); }
+.agent-workflow__task { font-family: var(--font-display); font-size: 1.4rem; margin: 1.5rem; line-height: 1.4; }
+.agent-workflow__nodes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 1.5rem 1.5rem 2.5rem; background-image: linear-gradient(var(--forum-moss) 1px, transparent 1px), linear-gradient(90deg, var(--forum-moss) 1px, transparent 1px); background-size: 32px 32px; background-position: 50% 50%; }
+.agent-workflow__nodes li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; position: relative; min-height: 8.5rem; background: var(--forum-forest-deep); border: 1px solid var(--forum-moss); border-radius: 4px; transition: border-color 250ms, background 250ms; }
+.agent-workflow__nodes li::after { content: ""; position: absolute; top: 43%; left: 100%; width: calc(1rem + 2px); height: 2px; background: var(--forum-moss); }
+.agent-workflow__nodes li:last-child::after { display: none; }
+.agent-workflow__nodes li.is-done::after { background: var(--forum-gold); }
+.agent-workflow__nodes li > span:not(.agent-workflow__node-icon) { font-size: 0.76rem; text-align: center; padding-inline: 0.2rem; }
+.agent-workflow__nodes small { font-family: var(--font-mono); font-size: 0.6rem; color: color-mix(in oklab, var(--forum-ivory) 45%, transparent); }
+.agent-workflow__node-icon { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 1px solid var(--forum-moss); border-radius: 50%; color: var(--forum-ivory); }
+.agent-workflow__node-icon svg { width: 1.2rem; height: 1.2rem; }
+.agent-workflow__nodes li.is-active { border-color: var(--forum-orange); background: var(--forum-forest); }
+.agent-workflow__nodes .is-active .agent-workflow__node-icon { color: var(--forum-orange); border-color: var(--forum-orange); animation: agent-signal 1.4s ease-in-out infinite; }
+.agent-workflow__nodes .is-done .agent-workflow__node-icon { color: var(--forum-gold); border-color: var(--forum-gold); }
+@keyframes agent-signal { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--forum-orange) 15%, transparent); } }
+.agent-workflow__bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--forum-moss); }
+.agent-workflow__trace { height: 13.5rem; overflow-y: auto; padding: 1.25rem 1.5rem; font-family: var(--font-mono); font-size: 0.72rem; }
+.agent-workflow__trace p { display: flex; gap: 1rem; margin-bottom: 0.6rem; line-height: 1.5; animation: agent-line 300ms ease-out; }
+.agent-workflow__trace p > span { color: var(--forum-orange); flex-shrink: 0; }
+@keyframes agent-line { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.agent-workflow__controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; align-content: center; width: 15rem; gap: 0.7rem; padding: 1.5rem; border-left: 1px solid var(--forum-moss); }
+.agent-workflow__status { width: 100%; font-family: var(--font-mono); font-size: 0.72rem; color: var(--forum-gold); text-align: center; margin-bottom: 0.3rem; }
+.agent-workflow__controls .forum-button { font-size: 0.78rem; padding-inline: 0.85rem; }
+.agent-workflow__reset { color: var(--forum-ivory); }
+.agent-workflow__reset:hover { color: var(--forum-ink); }
+.agent-workflow__result { display: flex; gap: 1rem; padding: 1.5rem; border-top: 1px solid var(--forum-gold); background: var(--forum-forest); }
+.agent-workflow__result > svg { color: var(--forum-gold); flex-shrink: 0; }
+.agent-workflow__result strong { color: var(--forum-gold); }
+.agent-workflow__result p { font-size: 0.85rem; line-height: 1.6; margin-top: 0.4rem; }
+.lab-concepts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.lab-concept { border-top: 1px solid var(--forum-line); padding-top: 1.5rem; }
+.lab-concept > div { display: flex; justify-content: space-between; color: var(--forum-orange); font-family: var(--font-mono); font-size: 0.75rem; }
+.lab-concept h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; margin-block: 1.5rem 0.7rem; }
+.lab-concept p { color: var(--forum-muted); font-size: 0.9rem; line-height: 1.8; }
+.partner-pathways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.partner-pathway { display: flex; flex-direction: column; padding: 2rem; border: 1px solid var(--forum-line); border-radius: 6px; background: var(--forum-ivory); transition: transform 200ms; }
+.partner-pathway:hover { transform: translateY(-5px); }
+.partner-pathway__index { display: flex; justify-content: space-between; color: var(--forum-orange); font-family: var(--font-mono); font-size: 0.8rem; }
+.partner-pathway h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.65rem; margin-block: 2.5rem 1rem; line-height: 1.2; }
+.partner-pathway p { font-size: 0.9rem; color: var(--forum-muted); line-height: 1.8; margin-bottom: 2rem; }
+.partner-pathway small { margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--forum-line); font-size: 0.76rem; line-height: 1.8; }
+.partner-next { list-style: none; padding: 0; margin-block: 1.5rem 2rem; }
+.partner-next li { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--forum-moss); padding-block: 0.8rem; font-size: 0.85rem; }
+.partner-next span { color: var(--forum-orange); font-family: var(--font-mono); font-size: 0.7rem; }
+.partner-next svg { width: 1rem; margin-left: auto; color: var(--forum-gold); }
+@media (max-width: 1050px) {
+  .programme-cities { gap: 1rem; }
+  .programme-city { gap: 1rem; }
+  .programme-city__copy strong { font-size: 1.55rem; }
+  .agent-workflow__nodes { gap: 0.5rem; padding-inline: 1rem; }
+  .agent-workflow__nodes li::after { width: calc(0.5rem + 2px); }
+  .agent-workflow__nodes li > span:not(.agent-workflow__node-icon) { font-size: 0.7rem; }
+}
+@media (max-width: 740px) {
+  .forum-page-intro { padding-block: 3rem 2.5rem; }
+  .forum-page-intro h1 { font-size: 2.8rem; }
+  .forum-page-intro p { font-size: 1rem; }
+  .forum-page-intro__meta { gap: 0.9rem; font-size: 0.75rem; }
+  .programme-cities, .programme-visit, .partner-pathways { grid-template-columns: minmax(0, 1fr); }
+  .programme-city { min-height: 10rem; }
+  .programme-city img, .programme-city__graphic { height: 10rem; }
+  .programme-heading { margin-top: 3rem; }
+  .programme-heading h2 { font-size: 2rem; }
+  .programme-row { grid-template-columns: 3.3rem minmax(0, 1fr) 1rem; }
+  .programme-visit { gap: 2rem; }
+  .programme-visit h2 { font-size: 2.3rem; }
+  .agent-workflow__top, .agent-workflow__scenarios { padding-inline: 1rem; }
+  .agent-workflow__task { margin-inline: 1rem; font-size: 1.2rem; }
+  .agent-workflow__nodes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; padding-block: 1rem 1.5rem; }
+  .agent-workflow__nodes li { min-height: 7rem; }
+  .agent-workflow__nodes li::after { width: calc(0.65rem + 2px); }
+  .agent-workflow__nodes li:nth-child(4)::after { display: none; }
+  .agent-workflow__nodes li > span:not(.agent-workflow__node-icon) { font-size: 0.68rem; }
+  .agent-workflow__bottom { grid-template-columns: minmax(0, 1fr); }
+  .agent-workflow__trace { padding: 1rem; height: 14rem; font-size: 0.68rem; }
+  .agent-workflow__controls { width: 100%; border-left: 0; border-top: 1px solid var(--forum-moss); padding: 1rem; }
+  .agent-workflow__status { width: auto; margin-bottom: 0; flex: 1; text-align: left; min-width: 6rem; }
+  .lab-concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.3rem; }
+  .lab-concept h3 { font-size: 1.2rem; }
+  .lab-concept p { font-size: 0.85rem; }
+}
+@media (max-width: 380px) {
+  .forum-page-intro h1 { font-size: 2.4rem; }
+  .agent-workflow__nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .agent-workflow__nodes li:nth-child(4)::after { display: block; }
+  .agent-workflow__nodes li:nth-child(3n)::after { display: none; }
+  .lab-concepts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-workflow__nodes .is-active .agent-workflow__node-icon, .agent-workflow__trace p { animation: none; }
+  .programme-city:hover, .partner-pathway:hover { transform: none; }
+}
